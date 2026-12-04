@@ -15,7 +15,6 @@ The conversion is documentation-only. Later implementation remains subject to th
 | CNS Klaxon phases 1-3 and redundant server channel | `AnxietyWatch/Services/CNSRisk/`, `CNSMonitoringCoordinator.swift`, `AlertChannelUploader.swift`, `server/api/alert_channel.py`, and focused Swift/Python tests; merged commits `06d77c4`, `55bf243`, `4ddd042`, `e05e9f0` | Implemented historical plans; archive them. Preserve remaining RR/apnea and clinical-review debt in `complete-clinical-respiratory-safety` |
 | AS11 context feed | PR #28 / `7ad4f2c`; `AS11WebSocketClient`, coordinator integration, server endpoints, and tests | Code shipped, but plan explicitly records unperformed physical lifecycle validation and a missing stale-socket race harness; convert |
 | Redesign v3 | Merge `720609a`; current `complete-redesign-v3-migration` reconciles implemented, wired, and authoritative states | Already converted; move `redesign_plan.md` and `redesign_status.md` to converted archive, retain active runbook |
-| Oura Ring plan | Oura cloud models/client/UI, server ingest, OAuth, webhook, and BLE foundation landed through PRs #16, #33, and #34 | Automated Phase 1/2 scope implemented; live-account/legal validation and optional BLE production decision remain, so convert |
 | Ultra 3 roadmap | `SensorCaptureSession`, `AccelerometerProcessor`, derived models, sync, server persistence, and restore implement the sensor foundation | Predictive, voice/action, location, ECG, and other roadmap items are not implemented or require a product decision; convert |
 | Expert review/public-launch plans | CI, Makefile, screenshots, dashboard redesign, testability, widgets, and many fixes shipped; issue templates, conduct/contribution docs, several clinical UX ideas, and some quality items do not exist | Convert only still-valid work; explicitly retire pharmacy/supply and HealthKit-write proposals that conflict with current product decisions |
 | Fable 5 reevaluation | Atlas and audit merged; most findings are marked fixed through PRs #157-#179 | Convert stable remaining IDs F-020/021/022/031, F-052/059/066/075/085/092/093 and unfinished phases 4-8; do not recreate fixed findings |
@@ -61,7 +60,7 @@ The CNS parent design referenced by repository instructions, device guides, `DEV
 
 ### 5. Require decision gates for speculative roadmap work
 
-Ultra/watch, location, predictive modeling, HealthKit writes, and optional Oura BLE become decision tasks before implementation tasks. Absence of code is not treated as implementation authorization.
+Ultra/watch, location, predictive modeling, and HealthKit writes become decision tasks before implementation tasks. Absence of code is not treated as implementation authorization.
 
 ### 6. Respect existing ownership boundaries
 

@@ -21,7 +21,7 @@ Use this file when returning after time away:
 | 2 | [`complete-redesign-v3-migration`](changes/complete-redesign-v3-migration/) | Highest data-integrity and platform-reliability impact. It finishes storage, restore symmetry, WatchConnectivity ownership, delta sync, diagnostics, and safe retirement of legacy paths. | App-only data has a tested trip back down from the server; storage and watch transport have parity and rollback evidence; diagnostics expose failures; legacy paths retire only after controlled rollout. |
 | 3 | [`complete-engineering-quality-program`](changes/complete-engineering-quality-program/) | Reduces crash, hang, unbounded-query, first-run, restore, and regression risk across all later work. It also tells us which old findings are actually still real. | Every inherited Fable finding has a current disposition, valid high-risk defects are fixed, validation evidence is layered honestly, and quality gates work independently of a specific AI tool. |
 | 4 | [`complete-physiological-experience`](changes/complete-physiological-experience/) | Largest direct day-to-day user benefit after reliability. It makes sensor/session information understandable, traceable, accessible, and connected to journal/medication context. | Polar sessions connect coherently to charts, metric details show provenance/freshness, EMAY/report gaps are resolved, and missing data is clearly different from normal data. |
-| 5 | [`evaluate-device-capability-roadmap`](changes/evaluate-device-capability-roadmap/) | Prevents optional Oura/Ultra ideas from consuming effort or collecting sensitive data without current platform, privacy, clinical, and maintenance evidence. | Every Oura and Watch/Ultra idea has an explicit accept/defer/reject/research decision; accepted items get their own focused plans and unsupported ideas no longer appear to be promised work. |
+| 5 | [`evaluate-device-capability-roadmap`](changes/evaluate-device-capability-roadmap/) | Prevents optional Watch/Ultra ideas from consuming effort or collecting sensitive data without current platform, privacy, clinical, and maintenance evidence. | Every Watch/Ultra idea has an explicit accept/defer/reject/research decision; accepted items get their own focused plans and unsupported ideas no longer appear to be promised work. |
 | 6 | [`complete-public-project-readiness`](changes/complete-public-project-readiness/) | Improves contributor onboarding, public trust, privacy hygiene, and release presentation, but does not change the app's core reliability. | Contributors have current templates and guidance, public claims and screenshots match reality, remote metadata is verified, and releases use a repeatable privacy/documentation checklist. |
 
 Priority describes default sequencing, not a requirement to finish a large plan before beginning every lower item. A small independent task may proceed sooner when it does not distract from a higher-risk gate.
@@ -76,15 +76,15 @@ Priority describes default sequencing, not a requirement to finish a large plan 
 
 ## 5. Evaluate device capability roadmap
 
-**Origin and memory cue:** The Oura plans mixed completed cloud/OAuth/server/UI work with optional direct BLE. The Ultra 3 plan mixed a shipped sensor foundation with much more speculative ideas such as Action button workflows, voice, State of Mind, location, ECG, prediction, and Smart Stack.
+**Origin and memory cue:** The Ultra 3 plan mixed a shipped sensor foundation with much more speculative ideas such as Action button workflows, voice, State of Mind, location, ECG, prediction, and Smart Stack.
 
-**Current state:** Substantial Oura and watch sensor foundations exist and have tests, but live account/legal validation and production support decisions are incomplete. Several Ultra ideas may conflict with privacy, platform availability, clinical boundaries, or the HealthKit read-only rule.
+**Current state:** Watch sensor foundations exist and have tests, but optional production support decisions are incomplete. Several Ultra ideas may conflict with privacy, platform availability, clinical boundaries, or the HealthKit read-only rule.
 
 **Benefit:** Time and sensitive-data exposure are spent only on supportable capabilities with a clear user benefit. Accepted ideas become small, reviewable implementation plans.
 
 **Key boundaries:** This is a decision plan, not blanket authorization. Each idea gets its own current evidence and disposition. Accepted work requires a separate OpenSpec implementation change.
 
-**Resume at:** [`proposal.md`](changes/evaluate-device-capability-roadmap/proposal.md), [`design.md`](changes/evaluate-device-capability-roadmap/design.md), and [`tasks.md`](changes/evaluate-device-capability-roadmap/tasks.md). Historical inputs are under `docs/plans/converted/oura/` and the converted Ultra design.
+**Resume at:** [`proposal.md`](changes/evaluate-device-capability-roadmap/proposal.md), [`design.md`](changes/evaluate-device-capability-roadmap/design.md), and [`tasks.md`](changes/evaluate-device-capability-roadmap/tasks.md). Historical input is the converted Ultra design.
 
 ## 6. Complete public project readiness
 

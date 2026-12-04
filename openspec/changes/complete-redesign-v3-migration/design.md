@@ -23,7 +23,7 @@ Targets
 └── AnxietyWatchKit
     ├── Storage: GRDB schema, stores, compaction foundations
     ├── Sync: HLC, cursors, macro, coordinator, panic foundations
-    ├── BLE: Polar, EMAY, HealthKit, optional Oura actors/router
+    ├── BLE: Polar, EMAY, HealthKit actors/router
     ├── Pipeline: deterministic state/event processing and coordinator
     ├── Transport: binary codec, WCSession coordinator, REST client
     ├── ViewModels: monitoring snapshots and complication cache writer
@@ -46,7 +46,7 @@ The package transport is not the effective iPhone connectivity owner after start
 
 - Enabling SQLite reads, binary watch transport, or delta sync as part of this documentation conversion.
 - Reintroducing CNS-depression detection, tier engines, clinical alarm behavior, or klaxon UI retired by `remove-cns-klaxon`; that product boundary belongs to AnxietyWatch2.
-- Routing CPAP imports, demo data, Oura Cloud summaries, or every optional Oura BLE path through the live package router.
+- Routing CPAP imports or demo data through the live package router.
 - Removing legacy SwiftData, REST, or WatchConnectivity paths before replacement evidence exists.
 - Treating the redesign as a CRDT or using the SQLite session extension.
 
@@ -186,7 +186,7 @@ Status is reconciled to the current tree. “Done” means the original componen
 | T20 | Done | `BLE/PolarActor.swift` and tests; iPhone router wiring exists. |
 | T21 | Done | `BLE/EMAYActor.swift` and tests; iPhone router wiring exists. |
 | T22 | Done | `BLE/HealthKitAdapterActor.swift` and tests; iPhone and watch integrations exist. |
-| T23 | Done | `BLE/SensorRouter.swift`, throttle tests, and app integrations. Optional Oura paths remain separately gated. |
+| T23 | Done | `BLE/SensorRouter.swift`, throttle tests, and app integrations. |
 | T24 | Done | `Pipeline/PipelineState.swift`, `PipelineStep.swift`, ring buffer, and deterministic tests. |
 | T25 | Retired | Historical package `Pipeline/CNSFusionEngine.swift` and tests were removed by `remove-cns-klaxon`; AnxietyWatch2 owns this product line. |
 | T26 | Retired | Historical package `Pipeline/CNSAlertTierMachine.swift` and tests were removed by `remove-cns-klaxon`. |

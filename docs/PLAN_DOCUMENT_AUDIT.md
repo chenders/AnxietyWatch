@@ -43,7 +43,7 @@ The full context, benefit, expected completion state, dependencies, and resume i
 2. `complete-redesign-v3-migration` — data preservation, SQLite cutover, one watch-session owner, causal sync, diagnostics, rollout, and legacy retirement.
 3. `complete-engineering-quality-program` — current disposition and remediation of valid Fable findings plus provider-neutral, layered validation.
 4. `complete-physiological-experience` — coherent Polar/session/metric provenance, EMAY, reports, medication context, and accessibility.
-5. `evaluate-device-capability-roadmap` — current evidence and explicit decisions for Oura and optional Watch/Ultra capabilities.
+5. `evaluate-device-capability-roadmap` — current evidence and explicit decisions for optional Watch/Ultra capabilities.
 6. `complete-public-project-readiness` — contributor/community files, accurate public claims, safe screenshots, metadata, and release review.
 
 `reconcile-legacy-doc-plans` is the temporary administrative change for this audit and conversion. It should be archived after review and does not compete with the product priorities above.
@@ -112,7 +112,7 @@ The original content is retained as historical evidence. Old commands and old pa
 |---|---|---|
 | `docs/plans/converted/rr-apnea-independent-escalation.md`; converted AS11 plan/design under `docs/plans/converted/superpowers/` | `complete-clinical-respiratory-safety` | RR/apnea was unstarted; AS11 shipped but physical lifecycle and stale-callback evidence remain |
 | `docs/plans/converted/phase-4-polar-integration.md`; `docs/plans/converted/expert-review-improvement-plan.md` | `complete-physiological-experience` plus quality/public plans where explicitly mapped | Polar 4a/4b and much expert work shipped; remaining UX, provenance, report, accessibility, and current-gap decisions remain |
-| `docs/plans/converted/oura/oura_ring_5_spec.md`; `oura_ring_5_spec_detailed.md`; converted Ultra design | `evaluate-device-capability-roadmap` | Foundations exist, but live/legal/protocol validation and optional product decisions remain |
+| converted Ultra design | `evaluate-device-capability-roadmap` | Foundations exist, but live/legal/protocol validation and optional product decisions remain |
 | all 13 files under `docs/plans/converted/fable5-reevaluation/`; `docs/plans/converted/claude-code-setup-improvements.md` | `complete-engineering-quality-program` | Most findings and tooling shipped; unresolved IDs, later audit phases, runtime evidence, and provider-neutral tooling remain |
 | `docs/plans/converted/readme-expert-improvement-plan.md` | `complete-public-project-readiness` | README/screenshots/build entry points largely shipped; community files, metadata, current audit, and release checklist remain |
 | `docs/plans/converted/redesign/redesign_plan.md`; `redesign_status.md` | `complete-redesign-v3-migration` | Already reconciled into OpenSpec; stale checkboxes preserved only as historical input |
@@ -138,7 +138,7 @@ The exact converted AS11 and Ultra paths are:
 
 - The redesign migration was not split. Storage cutover, restore completeness, watch delegate ownership, delta sync, diagnostics, and retirement share explicit phase and rollback dependencies.
 - Clinical respiratory work was separated from general sensor UX because its source-trust and clearing rules require medical review and fail-safe activation.
-- Optional Oura/Ultra ideas are decision work first. Existing code does not automatically authorize production support.
+- Optional Watch/Ultra ideas are decision work first. Existing code does not automatically authorize production support.
 - Removed pharmacy and supply features were not revived. Old proposals to write to HealthKit were not carried forward because HealthKit remains read-only unless a separate project-level ownership decision changes that rule.
 - Historical archived documents remain unedited where possible, including old commands and old paths. Current instructions always point to OpenSpec.
 - Local and hosted OpenSpec enforcement use the same repository-owned validator. The tracked Git pre-push hook is enabled once per clone, while path-filtered GitHub Actions remains the pull-request backstop.
@@ -147,7 +147,7 @@ The exact converted AS11 and Ultra paths are:
 
 - Classification used current repository evidence and Git history; it did not rerun every historical physical-device or production rollout scenario.
 - Passing unit tests or the existence of a type was not counted as physical-device validation or production authority.
-- External Oura/Apple policy and capability claims require fresh official verification during the device-roadmap change.
+- External Apple policy and capability claims require fresh official verification during the device-roadmap change.
 - Remaining Fable IDs require current reproduction or structural evidence before implementation.
 
 ## Verification

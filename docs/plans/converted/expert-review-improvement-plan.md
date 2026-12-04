@@ -270,7 +270,7 @@ These are bugs, broken behavior, or silent-failure conditions that undermine exi
 ### 2.11 "Today's Summary" Composite Card on Dashboard
 
 - **Source experts:** Health App UX, Lived Experience
-- **Description:** A card at the top synthesizing: anxiety trend direction, sleep quality last night, HRV vs baseline, medication adherence today. 3-5 bullet points instead of 18 cards. Modeled after Oura's "Readiness Score."
+- **Description:** A card at the top synthesizing: anxiety trend direction, sleep quality last night, HRV vs baseline, medication adherence today. 3-5 bullet points instead of 18 cards.
 - **Pros:** Users get the essential picture at a glance.
 - **Cons:** Requires data synthesis logic.
 - **Risks:** Summary could be misleading with sparse data.

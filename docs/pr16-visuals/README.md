@@ -9,9 +9,9 @@ The package contains three static aids. Each has a desktop and a dedicated stack
 
 | Aid | Desktop | Mobile | Purpose |
 |---|---|---|---|
-| Architecture/data flow | `rendered/architecture.svg` / `.png` (1600×1280) | `rendered/architecture-mobile.svg` / `.png` (720×2338) | Separates the active iPhone package pipeline, watch HealthKit-only runtime, app-data paths, storage/sync foundations, and phased transport migration. |
-| Source provenance and demo safety | `rendered/provenance.svg` / `.png` (1600×960) | `rendered/provenance-mobile.svg` / `.png` (720×1815) | Distinguishes Oura Cloud, Apple Health, Polar, EMAY, CPAP, Oura BLE, simulated device observations, seeded fixtures, and the scripted CNS UI demo. |
-| Representative redesign surfaces | `rendered/ui-montage.svg` / `.png` (1470×1570) | `rendered/ui-montage-mobile.svg` / `.png` (720×4955) | Shows four readable fictional simulator surfaces: Dashboard, Oura, Trends, and Journal, without implying the comprehensive walkthrough is complete. |
+| Architecture/data flow | `rendered/architecture.svg` / `.png` (1600×1280) | `rendered/architecture-mobile.svg` / `.png` (720×2023) | Separates the active iPhone package pipeline, watch HealthKit-only runtime, app-data paths, storage/sync foundations, and phased transport migration. |
+| Source provenance and demo safety | `rendered/provenance.svg` / `.png` (1600×960) | `rendered/provenance-mobile.svg` / `.png` (720×1505) | Distinguishes Apple Health, Polar, EMAY, CPAP, simulated device observations, seeded fixtures, and the scripted CNS UI demo. |
+| Representative redesign surfaces | `rendered/ui-montage.svg` / `.png` (1470×1570) | `rendered/ui-montage-mobile.svg` / `.png` (720×4955) | Shows four readable fictional simulator surfaces: Dashboard, Medications, Trends, and Journal, without implying the comprehensive walkthrough is complete. |
 
 Video, GIF, carousel, and a full gallery were rejected: these relationships benefit from reader-controlled inspection, and motion would increase accessibility cost and risk overstating unfinished walkthrough or production-alert behavior.
 
@@ -23,7 +23,7 @@ From the repository root:
 python3 docs/pr16-visuals/source/generate_assets.py
 ```
 
-Requirements: Python 3, Pillow, and `rsvg-convert`. The generator embeds the reviewed WebP screenshot inputs into self-contained SVG montage outputs and renders all six PNGs.
+Requirements: Python 3 and `rsvg-convert`. The generator embeds the reviewed WebP screenshot inputs into self-contained SVG montage outputs and renders all six PNGs.
 
 The generator is the canonical editable source. Final SVG and PNG files under `rendered/` are publication assets. Multi-width review copies under `reviews/renders-iter*/` are local review evidence and are intentionally not published.
 
@@ -40,18 +40,17 @@ Use a `<picture>` element for each aid, selecting the `-mobile.png` source at na
 - Reviewed screenshot inputs contain no personal names, contact details, credentials, tokens, or device identifiers.
 - The scripted CNS progression is demo-only: no production monitoring, real notification, diagnosis, or clinical certainty.
 - Simulated Polar/EMAY observations start no production BLE/session, write no HealthKit data, and are not saved as readings. Seeded application fixtures are separately acknowledged as demo-store writes.
-- Oura BLE is a feature-gated foundation requiring a 16-byte shared key; physical Ring 5 protocol, decryption, and key validation are not completed.
 
 ## Text alternatives
 
 ### Architecture
 
-Three configured iPhone sources—Polar H10, EMAY Oximeter, and Apple Health—feed `SensorRouter`, then package event processing, fusion, tier state, and iPhone presentation. A separate watch HealthKit-only router drives the complication feed/cache. Oura Cloud, CPAP, deterministic fixtures, GRDB/HLC, existing server sync, WatchConnectivity, and Oura BLE are separate paths or foundations. Existing WatchConnectivity remains active while package watch migration is incomplete. HealthKit remains the physiological source of truth; the personal server is a push-oriented mirror.
+Three configured iPhone sources—Polar H10, EMAY Oximeter, and Apple Health—feed `SensorRouter`, then package event processing, fusion, tier state, and iPhone presentation. A separate watch HealthKit-only router drives the complication feed/cache. CPAP, deterministic fixtures, GRDB/HLC, existing server sync, WatchConnectivity are separate paths or foundations. Existing WatchConnectivity remains active while package watch migration is incomplete. HealthKit remains the physiological source of truth; the personal server is a push-oriented mirror.
 
 ### Provenance and safety
 
-Oura Cloud, Apple Health, Polar H10, EMAY, and CPAP are distinct production/import sources. Oura BLE is separate and incomplete. Simulated Polar/EMAY observations do not activate production BLE or sessions, write HealthKit, or persist as readings. Seeded deterministic fixtures may be written to the demo store. The scripted CNS UI demonstration neither arms production monitoring nor sends a real notification and does not diagnose a condition.
+Apple Health, Polar H10, EMAY, and CPAP are distinct production/import sources. Simulated Polar/EMAY observations do not activate production BLE or sessions, write HealthKit, or persist as readings. Seeded deterministic fixtures may be written to the demo store. The scripted CNS UI demonstration neither arms production monitoring nor sends a real notification and does not diagnose a condition.
 
 ### UI montage
 
-Four large fictional simulator screenshots show Dashboard daily context, the Oura Cloud/demo summary surface, Trends, and Journal. They are representative redesign surfaces, not evidence of hardware validation or a completed comprehensive walkthrough.
+Four large fictional simulator screenshots show Dashboard daily context, Medications treatment context, Trends, and Journal. They are representative redesign surfaces, not evidence of hardware validation or a completed comprehensive walkthrough.

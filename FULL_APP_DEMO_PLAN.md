@@ -7,7 +7,7 @@ Produce a dark-mode, deterministic, fictional-data walkthrough that exposes as m
 - Launch only with DEBUG demo arguments and preserve the installed simulator app/HealthKit authorization.
 - Polar H10 and EMAY are explicit simulated live sources, each showing a six-hour active recording at launch with believable changing vitals and session metrics.
 - Simulated devices must never start CoreBluetooth, write HealthKit, post real alerts, or persist fabricated clinical observations as production data.
-- Oura Cloud, Oura BLE, Apple Health, EMAY, Polar H10, CPAP, and demo provenance remain visibly distinct.
+- Apple Health, EMAY, Polar H10, CPAP, and demo provenance remain visibly distinct.
 - Use dark mode and deterministic fictional data throughout.
 
 ## Recording architecture
@@ -30,7 +30,7 @@ Use SwiftUI-owned demo choreography:
 3. Polar H10 card: **Recording · 6h 00m**, live HR/HRV and source label.
 4. EMAY card: **Streaming · 6h 00m**, SpO2/pulse and source label.
 5. Open the Polar live view and EMAY live view once near the beginning, showing changing source-specific values and six-hour continuity, then return without stopping either simulation.
-6. Slowly traverse every Dashboard section to the true bottom: risk, last anxiety, sleep/CPAP, Oura context, vitals, activity, medication, care, environment, and monitoring.
+6. Slowly traverse every Dashboard section to the true bottom: risk, last anxiety, sleep/CPAP, vitals, activity, medication, care, environment, and monitoring.
 7. Open each genuinely tappable Dashboard detail surfaced by seeded data and traverse it. Do not imply that a display-only card is tappable; implemented-but-unreachable destinations are classified separately in the route inventory.
 
 ### 2. Journal read paths and Songs
@@ -63,7 +63,7 @@ Use SwiftUI-owned demo choreography:
 
 ### 5. Trends and analytic drill-down
 1. Traverse Trends for every available time window/source control state needed to expose materially different content.
-2. Show anxiety, heart rate, HRV/RMSSD/HF/LF-HF, sleep/respiratory, glucose, activity, weather/barometric, Oximeter, Polar, Oura, and correlations.
+2. Show anxiety, heart rate, HRV/RMSSD/HF/LF-HF, sleep/respiratory, glucose, activity, weather/barometric, Oximeter, Polar, and correlations.
 3. Open all genuinely reachable analytic detail destinations, including correlation insights/charts, HF/LF-HF explainer, and Polar session HR detail. LF/HF session list/detail, selected sleep-night detail, glucose detail, or other currently orphaned destinations are included only after adding legitimate product navigation; otherwise classify them as implemented-but-unreachable without hidden DEBUG pushes.
 4. Use one deterministic top-to-bottom pass per long destination.
 
@@ -75,9 +75,7 @@ Use SwiftUI-owned demo choreography:
 5. Polar H10 settings: paired simulated device, **Recording for 6 hours**, resume live view; traverse live metrics/session details to bottom; return without stopping.
 6. EMAY Oximeter settings/live view: simulated connected/streaming state, **Recording for 6 hours**, live SpO2/pulse, continuous-streaming control and explanatory text to bottom; return without stopping.
 7. CNS Monitoring setup and completed escalation demo if appropriate as a short appendix.
-8. Oura Ring settings: simulated Cloud and BLE/source state, connection controls, HealthKit bridge, synchronization metadata.
-9. Open **View All Oura Data** and traverse all daily score, sleep, recovery, stress, activity, oxygen/respiration, cardiovascular, and live Ring sections to bottom.
-10. Check-in settings, server sync/status/API contract, export/report interface, About/version, and other non-destructive settings destinations.
+8. Check-in settings, server sync/status/API contract, export/report interface, About/version, and other non-destructive settings destinations.
 
 ### 7. Close
 1. Return visibly to Dashboard.
@@ -111,6 +109,6 @@ No detail route with meaningful seeded content is omitted silently. Camera scann
 - Build and test with XcodeBuildMCP.
 - Record in dark mode on the retained iPhone 17 simulator installation.
 - Validate each chapter with `ffprobe`, sampled frames, OCR, and contact sheets.
-- Specifically assert visible evidence of: both six-hour sessions, every alert/source label, rich journal detail, express save, non-express typed note, selected Dead When I Found Her song/artwork, every song detail, the Lab Results overview plus at least one complete lab detail/history view, every Oura section, and final Dashboard return.
+- Specifically assert visible evidence of: both six-hour sessions, every alert/source label, rich journal detail, express save, non-express typed note, selected Dead When I Found Her song/artwork, every song detail, the Lab Results overview plus at least one complete lab detail/history view, and final Dashboard return.
 - Inspect final concatenation for blank frames, keyboard mistakes, clipped text, overscroll, repeated gestures, missing artwork, abrupt navigation, or accidental private data.
 - Deliver master MP4, chapter MP4s, route-coverage checklist, contact sheets, and the exact commit hash.
