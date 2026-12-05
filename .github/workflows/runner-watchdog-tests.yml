@@ -1,0 +1,34 @@
+name: Runner watchdog policy tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/runner_watchdog.py
+      - scripts/install_runner_watchdog.py
+      - scripts/install_runner_watchdog.sh
+      - scripts/tests/test_runner_watchdog.py
+      - .github/workflows/runner-watchdog-tests.yml
+  pull_request:
+    paths:
+      - scripts/runner_watchdog.py
+      - scripts/install_runner_watchdog.py
+      - scripts/install_runner_watchdog.sh
+      - scripts/tests/test_runner_watchdog.py
+      - .github/workflows/runner-watchdog-tests.yml
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Pure policy and installer tests (no host installation)
+        run: python3 scripts/tests/test_runner_watchdog.py -v
+      - name: Bash 3.2-compatible entry point syntax
+        run: bash -n scripts/install_runner_watchdog.sh
