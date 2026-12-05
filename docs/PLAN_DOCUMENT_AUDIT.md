@@ -131,6 +131,7 @@ The exact converted AS11 and Ultra paths are:
 | `docs/superpowers/specs/2026-07-09-cns-depression-klaxon-design.md` | Canonical CNS parent design referenced by repository instructions; remains live supporting architecture, while active remaining work is in OpenSpec |
 | `docs/DEVELOPMENT_TIMELINE.md`, `docs/FEATURES.md` | Historical/current feature reference, not authoritative implementation checklists |
 | `docs/EMAY_OXIMETER.md`, `docs/POLAR_H10.md`, `docs/SERVER_SETUP.md` | Device and operational guides |
+| `docs/SELF_HOSTED_RUNNER.md` | Self-hosted macOS CI runner operations |
 | `docs/research/` | Research and explanatory material, not accepted implementation authorization |
 | `docs/pr16-visuals/`, `docs/pr-assets/`, `docs/diagrams/`, `docs/screenshots/` | Supporting visual evidence/assets; public-readiness plan owns future privacy and currency review |
 

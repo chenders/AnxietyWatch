@@ -232,7 +232,7 @@ xcodebuild build -scheme AnxietyWatch -destination 'generic/platform=iOS Simulat
 xcodebuild test -scheme AnxietyWatch -destination 'generic/platform=iOS Simulator' -only-testing:AnxietyWatchTests
 ```
 
-See [SETUP_GUIDE.md](SETUP_GUIDE.md) for full environment setup (Apple Developer account, signing, device installation, watchOS, and sync server). The sync server has its own deployment doc at [docs/SERVER_SETUP.md](docs/SERVER_SETUP.md).
+See [SETUP_GUIDE.md](SETUP_GUIDE.md) for full environment setup (Apple Developer account, signing, device installation, watchOS, and sync server). The sync server has its own deployment doc at [docs/SERVER_SETUP.md](docs/SERVER_SETUP.md). The self-hosted macOS CI runner is documented at [docs/SELF_HOSTED_RUNNER.md](docs/SELF_HOSTED_RUNNER.md).
 
 ---
 
