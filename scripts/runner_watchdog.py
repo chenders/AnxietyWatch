@@ -38,6 +38,31 @@ def local_process_running() -> bool:
     return result.returncode == 0
 
 
+def instance_lock_held() -> bool:
+    """True when another copy of this watchdog already holds the state lock.
+
+    Not currently called by check(); retained as a documented, non-destructive probe
+    for operators and future use. It never signals a process.
+    """
+    result = run(["/usr/bin/pgrep", "-f", r"runner_watchdog[.]py"])
+    if result.returncode not in (0, 1):
+        raise RuntimeError("instance check unavailable")
+    # The calling process matches its own command line; a peer adds a second match.
+    return len(result.stdout.splitlines()) >= 2
+
+
+def pid_alive(pid: int) -> bool:
+    """Probe a PID without delivering any signal.
+
+    Not currently called by check(); retained as a documented, non-destructive probe
+    for operators and future use.
+    """
+    result = run(["/bin/kill", "-0", str(pid)])
+    if result.returncode not in (0, 1):
+        raise RuntimeError("pid probe unavailable")
+    return result.returncode == 0
+
+
 def launchd_registered(label: str) -> bool:
     result = run(["/bin/launchctl", "print", f"gui/{os.getuid()}/{label}"])
     # launchctl uses ESRCH (113) for an absent GUI service. Other failures are not absence.

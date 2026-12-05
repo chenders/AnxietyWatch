@@ -136,6 +136,31 @@ class WatchdogTests(unittest.TestCase):
                 self.assertEqual(watchdog.main(self.args), 0)
                 check.assert_not_called()
 
+    def test_local_process_probe_return_codes_and_command(self):
+        # The probe's real return-code mapping is the entire live-process guard:
+        # an inverted or unconditional result would still satisfy mocked policy tests.
+        for code, expected in ((0, True), (1, False)):
+            with patch.object(watchdog, "run", return_value=completed(code)) as command:
+                self.assertIs(watchdog.local_process_running(), expected)
+                self.assertEqual(command.call_args.args[0], ["/usr/bin/pgrep", "-f", r"Runner[.](Listener|Worker)"])
+        for code in (2, 3, 113):
+            with (patch.object(watchdog, "run", return_value=completed(code)),
+                  self.assertRaises(RuntimeError)):
+                watchdog.local_process_running()
+
+    def test_instance_lock_and_pid_helpers_are_non_destructive(self):
+        with patch.object(watchdog, "run", return_value=completed(output="self\npeer\n")):
+            self.assertTrue(watchdog.instance_lock_held())
+        with patch.object(watchdog, "run", return_value=completed(output="self\n")):
+            self.assertFalse(watchdog.instance_lock_held())
+        for code, expected in ((0, True), (1, False)):
+            with patch.object(watchdog, "run", return_value=completed(code)):
+                self.assertIs(watchdog.pid_alive(code + 100), expected)
+        for code in (2, 3):
+            with (patch.object(watchdog, "run", return_value=completed(code)),
+                  self.assertRaises(RuntimeError)):
+                watchdog.pid_alive(code + 100)
+
     def test_remote_strict_types_missing_fields_and_pagination(self):
         good = {"name": "test", "status": "offline", "busy": False}
         invalid = [[], {}, [{"runners": []}], [{"runners": [good, good]}],
