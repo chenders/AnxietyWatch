@@ -7,7 +7,7 @@
 ## Composition
 
 - Header: title plus one-line thesis.
-- Left third: **Inputs** lane with separate cards: Polar H10, EMAY Oximeter, Apple Health / HealthKit, Oura Cloud, Oura BLE (feature-gated), CPAP/imported records, and fictional demo fixtures. Each card has a source label and a short qualifier.
+- Left third: **Inputs** lane with separate cards: Polar H10, EMAY Oximeter, Apple Health / HealthKit, CPAP/imported records, and fictional demo fixtures. Each card has a source label and a short qualifier.
 - Center: large **AnxietyWatchKit** container. Inside, top-to-bottom: BLE/HealthKit adapters → `SensorRouter` → CNS pipeline/coordinator → monitoring view models. Use labeled arrows; no source is allowed to visually merge into another source card.
 - Bottom center: **Storage and outputs** row: GRDB/local storage, complication cache, and iPhone/watch presentation. The cache/output arrow is distinct from persistence.
 - Right: **Transport and mirror** lane: WatchConnectivity transport and server mirror. Use a dashed boundary around transport, and an arrow from app/kit sync to server mirror.
@@ -30,7 +30,6 @@
 
 ## Factual constraints
 
-- Do not draw Oura BLE as a confirmed live production path; label it “feature-gated; hardware-dependent.”
 - Do not draw demo fixtures into production storage or HealthKit. If included as a source card, route it to a clearly bounded demo lane or annotate “display fixtures only.”
 - Show the server as a mirror, not a source-of-truth replacement.
 - Do not invent a completed watch-to-phone behavior beyond the package’s WatchConnectivity transport foundation.

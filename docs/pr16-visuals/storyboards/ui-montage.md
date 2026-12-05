@@ -7,7 +7,7 @@
 ## Included panels (four-panel)
 
 1. Dashboard — orientation and daily overview.
-2. Oura data — source/provenance header visible where possible.
+2. Medications — treatment context with fictional records.
 3. Trends — chart and metric presentation.
 4. Journal — journal anchor and contextual relationship.
 

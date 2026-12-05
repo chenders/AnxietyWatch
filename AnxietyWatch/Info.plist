@@ -35,12 +35,6 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>OuraClientID</key>
-	<string>$(OURA_CLIENT_ID)</string>
-	<key>OuraClientSecret</key>
-	<string>$(OURA_CLIENT_SECRET)</string>
-	<key>OuraRedirectURI</key>
-	<string>$(OURA_REDIRECT_URI)</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

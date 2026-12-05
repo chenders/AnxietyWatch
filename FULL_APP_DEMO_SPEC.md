@@ -67,7 +67,7 @@ Use one persisted epoch for all chapters:
 - `captureEpoch`: the logical launch time for the run.
 - `deviceStart = captureEpoch - 6 hours`.
 - `now`: either monotonic wall time since `captureEpoch` or a deterministic accelerated clock if explicitly selected.
-- Relative fixture dates, created-entry timestamps, Oura sync labels, and live elapsed durations derive from this clock.
+- Relative fixture dates, created-entry timestamps, and live elapsed durations derive from this clock.
 - Relaunching a later chapter loads the same epoch; it must not reset devices to exactly six hours.
 - Wall-clock discontinuities and app suspension must not make elapsed time decrease.
 
@@ -97,7 +97,6 @@ Required fixture groups:
 - 14 nights of sleep stages;
 - 30 days of barometric readings;
 - completed Polar sessions and RR archive sufficient for Trends and detail charts;
-- Oura read-only demo snapshot covering every rendered section;
 - correlations with enough observations for non-empty charts;
 - active and inactive medication definitions, doses, prescription, and active pharmacy fixture;
 - five songs with deterministic artwork and lyrics;
@@ -190,7 +189,7 @@ For each chart rendered in the selected time windows, fixture coverage must avoi
 - anxiety includes self-report and random-check-in sources;
 - Polar completed sessions include selectable chart data for `PolarSessionHRDetailView`;
 - LF/HF and HF power contain valid finite values only;
-- glucose, oximeter, Oura, CPAP/respiratory, activity, and barometric charts are non-empty;
+- glucose, oximeter, CPAP/respiratory, activity, and barometric charts are non-empty;
 - correlations contain enough observations to open at least one meaningful `CorrelationChartView`.
 
 No `.nan` or infinite chart domain/input values are permitted.
@@ -354,8 +353,6 @@ Material control coverage means showing each option and recording only states th
 | EMAY live | Settings link | READ-ONLY | simulated stream, duration, text bottom |
 | CNS Monitoring setup | Settings link | READ-ONLY | setup/current state without arming production services |
 | CNS escalation demo | isolated labeled DEBUG destination | appendix | visibly simulated future alert; no notification/persistence |
-| Oura settings | Settings link | READ-ONLY | Cloud/BLE/provenance and controls |
-| View All Oura Data | Oura settings link | INCLUDE | every rendered section and bottom |
 | Server Sync | Settings link | READ-ONLY/SHOW-CANCEL | status/API contract; no request/write |
 | Refresh Recent Snapshots | Settings button | SHOW ONLY | do not activate |
 | Rebuild All History | confirmation dialog | SHOW/CANCEL | cancel confirmation |
@@ -432,8 +429,6 @@ C6.settings.polar
 C6.settings.polarLive
 C6.settings.emay
 C6.settings.cns
-C6.settings.oura
-C6.settings.ouraData
 C6.settings.sync
 C6.settings.rebuildConfirm
 C6.settings.checkIns
@@ -504,7 +499,6 @@ func traverse(_ stops: [DemoScrollStop]) async throws
 | Correlations | `top`, `strongest`, `remaining`, `bottom` |
 | Settings | `top`, `dataSources`, `syncData`, `checkIns`, `reports`, `about`, `bottom` |
 | Polar/EMAY live | `top`, `status`, `metrics`, `controls`, `explanation`, `bottom` as applicable |
-| Oura data | `top`, `daily`, `sleep`, `recovery`, `stress`, `activity`, `oxygenRespiration`, `cardiovascular`, `liveRing`, `bottom` |
 | Export | `top`, `dateRange`, `formats`, `actions`, `bottom` |
 
 For conditional sections, generate the stop list from rendered fixture capabilities before traversal. Missing a required fixture-backed anchor is a test failure.
@@ -551,7 +545,6 @@ If keyboard visibility, focus, exact text, local-result identity, or save verifi
 | Notifications/check-ins | show settings only | request permission, schedule, post | no-op/spy scheduler |
 | CNS monitoring | isolated read-only simulation | arm production coordinator, BLE, persistence, alert post | demo CNS provider |
 | Server sync/restore/repair | status-only | URL request or DB mutation | offline demo sync client; confirmations canceled |
-| Oura Cloud/BLE | deterministic snapshot | token mutation, network, BLE | demo Oura service |
 | Genius | local search only | remote request | demo search client fails test on invocation |
 | Artwork | bundled/cache | network dependency during capture | preflight cache verification/network disabled test |
 | CPAP import | show/cancel | file read/import | cancel before selection |

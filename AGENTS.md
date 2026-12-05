@@ -100,3 +100,10 @@ Restore importers must preserve the server's `id` (the HealthKit mirror does upd
 3. **Graceful degradation** — the app works with whatever data is available.
 4. **Personal baselines over absolute thresholds** — flag deviations from the user's rolling average, not population norms.
 5. **The journal is the anchor** — all objective data is contextualized by subjective experience.
+
+## Permanently retired device integration
+
+Owner decision: Oura is permanently retired, not deferred or planned. Do not add
+its integration, OAuth/configuration, schemas, assets, or proposals. Existing
+server data remains untouched; migration revision identities remain historical
+compatibility only. Run `python3 scripts/check_retired_integrations.py` before shipping.

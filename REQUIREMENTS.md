@@ -57,7 +57,6 @@ All of these are read from HealthKit or Core Motion. Implement as a single `Heal
 |---|-----------|-----------------|------|-------|
 | 15 | **Blood Pressure (continuous)** | Hilo Band → likely HealthKit or Hilo API | ~$280 + possible subscription | Cuffless, up to 50 passive readings/day including sleep. FDA-cleared, launching in US 2026. Game-changer for anxiety tracking. Requires monthly calibration with included cuff. |
 | 16 | **Continuous Glucose** | Dexcom G7 or Libre 3 → Apple HealthKit (`HKQuantityTypeIdentifier.bloodGlucose`) | ~$75-150/mo (insurance) or ~$200/mo (Levels) | Disambiguates anxiety symptoms from blood sugar events. Requires prescription (PCP or Levels service). |
-| 17 | **Oura Ring Gen 3** | Oura app → HealthKit (most metrics) + Oura REST API (temperature deviation, readiness score) | ~$300 + $6/mo | Supplemental HRV/sleep/temperature. Finger-based HRV has less motion artifact than wrist. Lower priority since Series 8 covers most of this. |
 
 ### Tier 4: Deprioritized
 

@@ -2,11 +2,10 @@
 
 ## Context
 
-See `proposal.md` for motivation. The Oura plans include implemented OAuth, cloud, server, UI, and BLE foundations, while the Ultra plan combines shipped sensor capture with proposals ranging from prediction to location and HealthKit writes. A source file or passing unit test proves a foundation, not platform availability or production support.
+See `proposal.md` for motivation. The Ultra plan combines shipped sensor capture with proposals ranging from prediction to location and HealthKit writes. A source file or passing unit test proves a foundation, not platform availability or production support.
 
 | Legacy source | Current evidence | Disposition |
 |---|---|---|
-| `docs/plans/converted/oura/oura_ring_5_spec.md` and detailed companion | Oura client/server/UI files and tests | Verify live cloud integration; decide direct BLE separately |
 | `docs/plans/converted/superpowers/specs/2026-04-20-ultra3-upgrade-design.md` | current watch target, sensor services, and completed sensor commits | Inventory shipped foundation; decide optional ideas individually |
 
 ## Goals / Non-Goals
@@ -27,7 +26,7 @@ See `proposal.md` for motivation. The Oura plans include implemented OAuth, clou
 
 ### 1. One decision record per capability
 
-Oura cloud, Oura BLE, Action button, voice, State of Mind, location, ECG, prediction, and Smart Stack each receive their own evidence and disposition. The rejected alternative is accepting or rejecting an entire device plan as a unit.
+Action button, voice, State of Mind, location, ECG, prediction, and Smart Stack each receive their own evidence and disposition. The rejected alternative is accepting or rejecting an entire device plan as a unit.
 
 ### 2. Evidence has an expiry and authority
 

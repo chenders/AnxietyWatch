@@ -2,14 +2,7 @@
 
 ## 1. Establish the current baseline
 
-- [ ] 1.1 Inventory Oura cloud, OAuth, server, UI, HealthKit-adapter, and BLE foundations using `AnxietyWatchKit/Sources/AnxietyWatchKit/Oura/`, `BLE/Oura*`, `AnxietyWatch/Views/Oura*`, server Oura code, and tests; add implemented/tested/app-wired/production-authoritative states to `design.md`, verified by code and test links.
 - [ ] 1.2 Inventory Apple Watch/Ultra sensor capture and each proposed Action button, voice, State of Mind, location, ECG, prediction, and Smart Stack capability against current targets and entitlements; record separate status rows with no group-level inference.
-
-## 2. Decide the Oura roadmap
-
-- [ ] 2.1 Verify current official Oura API, OAuth, data availability, rate limits, account access, terms, and branding requirements; record dated primary-source links and an accept/defer/reject impact for the existing cloud path.
-- [ ] 2.2 Validate the existing Oura cloud flow with a designated non-production account through authorization, refresh, offline retry, server sync, and revocation; record redacted observable results without credentials or health payloads.
-- [ ] 2.3 Evaluate direct Oura BLE protocol stability, latency benefit, battery cost, permission flow, maintenance burden, and cloud fallback; record an explicit accept, defer, reject, or research decision with a re-evaluation trigger.
 
 ## 3. Decide the Apple platform roadmap
 

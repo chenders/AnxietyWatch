@@ -15,7 +15,7 @@ Detailed file ownership, branch/worktree commands, interfaces, test cases, rollo
   - Xcode 27 still emits its own `appintentsmetadataprocessor` warning for the app target because the app intentionally does not link AppIntents. Xcode's warning-filter and disable switches were verified but still emit a warning; do not add a fake AppIntents dependency solely to silence this toolchain diagnostic. App source/compiler diagnostics remain clean.
   - 2026-10-09: PR #52 merged to `main` as `d295cae` after GitHub CI passed iOS tests, server tests, lint, Bandit, Docker build, and the public-data scan. The repository ruleset's Copilot-review rule was removed at the project maintainer's request; required signatures and all other protections remain active. The existing public signing key was registered with GitHub, which changed all five repair commits from `UNKNOWN_KEY` to valid without rewriting them.
 - [x] 1.8 Return the primary checkout to updated `main` and verify `git status --short` is empty and `openspec validate --all --strict` passes
-  - 2026-10-09: PR #51 merged as `fae7eb5`; its clean `.worktrees/openspec-redesign-v3` worktree and merged local branch were removed without touching the T3, T6, trends, ez Share, or Oura worktrees. The primary checkout fast-forwarded to `main` with an empty status, and strict OpenSpec validation passed all 8 items.
+  - 2026-10-09: PR #51 merged as `fae7eb5`; its clean `.worktrees/openspec-redesign-v3` worktree and merged local branch were removed without touching the T3, T6, trends, ez Share worktrees. The primary checkout fast-forwarded to `main` with an empty status, and strict OpenSpec validation passed all 8 items.
 
 ## 2. Ownership, Recovery, and Controls
 
@@ -89,4 +89,4 @@ Detailed file ownership, branch/worktree commands, interfaces, test cases, rollo
 ## Workflow follow-up
 
 - Retain `quarantine/anxietywatch2-pi5-vitals-core` until a separate manual review confirms its history is no longer needed; never merge it into AnxietyWatch.
-- Leave unrelated T3, T6, trends, ez Share, and Oura worktrees under their owners; this change does not authorize their removal.
+- Leave unrelated T3, T6, trends, ez Share worktrees under their owners; this change does not authorize their removal.

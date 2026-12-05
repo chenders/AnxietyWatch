@@ -1,3 +1,5 @@
+> **ARCHIVE ONLY — SUPERSEDED:** Oura is permanently retired, not planned or deferred. This mixed-scope PR #16 record is retained solely as history; its old integration claims, instructions, and approvals are not current product authority.
+
 # Newcomer & Composition Critic Report - Final (Bounded Closure)
 
 **Reviewer Role:** Independent Newcomer, Composition, and Accessibility Critic

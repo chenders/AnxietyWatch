@@ -64,7 +64,7 @@ Base commit for `main`, `origin/main`, the documentation branch, and the compile
 | Separate T3 checkout | `fix/t3-bound-trends` | Separate work, not part of redesign v3 | Do not modify or remove here |
 | Separate T6 checkout | `fix/t6-metrickit` | Separate MetricKit work, potentially relevant later | Do not modify; reconcile only when Task 12 begins |
 | Separate trends checkout | `fix/trends-query-bounds` | Separate work | Do not modify or remove here |
-| Tool-managed feature worktrees | `feat/ezshare-round-and-tz`, `feat/oura-cloud-scheduled-ingest` | Separate work | Do not modify or remove here |
+| Tool-managed feature worktrees | `feat/ezshare-round-and-tz` | Separate work | Do not modify or remove here |
 | Quarantine branch only | `quarantine/anxietywatch2-pi5-vitals-core` | Preserves the unrelated AnxietyWatch2 history | Never merge into AnxietyWatch; retain until manually deemed unnecessary |
 
 The compiler-repair checkout currently owns changes to:
@@ -325,7 +325,7 @@ git checkout main
 git pull --rebase
 ```
 
-Change the branch and worktree names for each later PR. Never remove the unrelated T3, T6, trends, ez Share, or Oura worktrees as part of this plan.
+Change the branch and worktree names for each later PR. Never remove the unrelated T3, T6, trends, ez Share worktrees as part of this plan.
 
 ## 6. PR 3 — Ownership, Recovery, Restore Inventory, and Feature Controls
 
@@ -581,7 +581,6 @@ Run package and app/watch tests, both schemes through XcodeBuildMCP, `swift-pre-
 - Modify: `AnxietyWatchKit/Sources/AnxietyWatchKit/Sync/RESTClient.swift`
 - Modify: `AnxietyWatch/Services/RestoreFromServer.swift`
 - Modify: `AnxietyWatch/Services/SyncService.swift`
-- Modify: `server/delta_oura_patch.py`
 - Modify: `server/schema.sql`
 - Add an Alembic migration only if the reconciled schema test demonstrates a schema change is required
 - Modify: `openspec/changes/complete-redesign-v3-migration/tasks.md`
